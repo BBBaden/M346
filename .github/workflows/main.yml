@@ -9,6 +9,7 @@ on:
 env:
   JSON_CONFIG: "files.json"
   OUTPUT_DIR: "public"
+  PAGE_URL: "https://bbbaden.github.io/M346/"
 
 permissions:
   contents: read
@@ -61,6 +62,25 @@ jobs:
             echo "" >> ${{ env.OUTPUT_DIR }}/index.md
           fi
 
+          # Feste Links auf neuste Version (Name ohne Versionsnummer, fuer Moodle/SVN).
+          # Bewusst ohne ?v=<hash>: URL bleibt bei jedem Release gleich.
+          # GitHub Pages cached max. 10 Minuten (max-age=600).
+          LATEST_ANZAHL=$(jq '.latest // [] | length' ${{ env.JSON_CONFIG }})
+          if [ "$LATEST_ANZAHL" -gt 0 ]; then
+            echo -e "\n## Immer neuste Version (fester Link)" >> ${{ env.OUTPUT_DIR }}/index.md
+            echo -e "\nLink bleibt gleich, Inhalt ist immer die neuste Version. Für Moodle und SVN.\n" >> ${{ env.OUTPUT_DIR }}/index.md
+            for (( i=0; i<$LATEST_ANZAHL; i++ )); do
+              datei=$(jq -r ".latest[$i].datei" ${{ env.JSON_CONFIG }})
+              quelle=$(jq -r ".latest[$i].quelle" ${{ env.JSON_CONFIG }})
+              if [ -f "$quelle" ]; then
+                cp "$quelle" "${{ env.OUTPUT_DIR }}/$datei"
+                echo "* [$PAGE_URL$datei]($datei) – aktuell: $(basename "$quelle")" >> ${{ env.OUTPUT_DIR }}/index.md
+              else
+                echo "* <span style='color:red'>Fehlt: $quelle (für $datei)</span>" >> ${{ env.OUTPUT_DIR }}/index.md
+              fi
+            done
+          fi
+
           # Projekte aus JSON verarbeiten
           PROJEKT_ANZAHL=$(jq '.projekte | length' ${{ env.JSON_CONFIG }})
 
@@ -76,7 +96,11 @@ jobs:
                 # Markdown Link erstellen. ?v=<Inhalts-Hash>: Dateiname bleibt bei neuem Inhalt
                 # gleich (z. B. *_checker-v2.0.0.7z), neue URL umgeht Browser-/CDN-Cache (max-age=600).
                 hash=$(sha256sum "$file_path" | cut -c1-10)
-                echo "* [$raw_name]($raw_name?v=$hash)" >> ${{ env.OUTPUT_DIR }}/index.md
+                # Fester Link (latest), falls fuer diese Datei vorhanden (z. B. Pruefungen)
+                latest=$(jq -r --arg q "$file_path" '[.latest // [] | .[] | select(.quelle == $q) | .datei][0] // empty' ${{ env.JSON_CONFIG }})
+                zusatz=""
+                if [ -n "$latest" ]; then zusatz=" – fester Link (immer neuste Version): [$PAGE_URL$latest]($latest)"; fi
+                echo "* [$raw_name]($raw_name?v=$hash)$zusatz" >> ${{ env.OUTPUT_DIR }}/index.md
               else
                 echo "* <span style='color:red'>Fehlt: $file_path</span>" >> ${{ env.OUTPUT_DIR }}/index.md
               fi
