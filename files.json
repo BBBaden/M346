@@ -32,17 +32,17 @@
     {
       "name": "LB V4.0: LB_M346_v4.0_LbB Prüfungen",
       "files": [
-        "LB/LB_m346_4.0_LbB_1_Dokumente_checker-v2.2.1.7z",
-        "LB/LB_m346_4.0_LbB_2_Dokumente_checker-v2.2.1.7z",
-        "LB/LB_m346_4.0_LbB_3_Dokumente_checker-v2.2.1.7z",
-        "LB/LB_m346_4.0_LbB_4_Dokumente_checker-v2.2.1.7z",
-        "LB/LB_m346_4.0_LbB_EN_Dokumente_checker-v2.2.1-en.7z"
+        "LB/LB_m346_4.0_LbB_1_Dokumente_checker-v2.2.2.7z",
+        "LB/LB_m346_4.0_LbB_2_Dokumente_checker-v2.2.2.7z",
+        "LB/LB_m346_4.0_LbB_3_Dokumente_checker-v2.2.2.7z",
+        "LB/LB_m346_4.0_LbB_4_Dokumente_checker-v2.2.2.7z",
+        "LB/LB_m346_4.0_LbB_EN_Dokumente_checker-v2.2.2-en.7z"
       ]
     }
   ],
   "korrekturtool": {
-    "version": "2.2.1",
-    "docker": "fabricethutbbbaden/m346-checker:2.2.1",
+    "version": "2.2.2",
+    "docker": "fabricethutbbbaden/m346-checker:2.2.2",
     "url": "https://hub.docker.com/r/fabricethutbbbaden/m346-checker/tags"
   },
   "bibliothek": {
@@ -50,7 +50,7 @@
     "datei": "M346_Bibliothek_V2.2.zip",
     "pfad": "Vorlagen/M346_Bibliothek_V2.2.zip"
   },
-  "stand": "29.11.2026 17:57",
+  "stand": "29.11.2026 18:04",
   "latest": [
     {
       "datei": "M346_Bibliothek_latest.zip",
@@ -58,23 +58,23 @@
     },
     {
       "datei": "LB_m346_4.0_LbB_1_Dokumente_latest.7z",
-      "quelle": "LB/LB_m346_4.0_LbB_1_Dokumente_checker-v2.2.1.7z"
+      "quelle": "LB/LB_m346_4.0_LbB_1_Dokumente_checker-v2.2.2.7z"
     },
     {
       "datei": "LB_m346_4.0_LbB_2_Dokumente_latest.7z",
-      "quelle": "LB/LB_m346_4.0_LbB_2_Dokumente_checker-v2.2.1.7z"
+      "quelle": "LB/LB_m346_4.0_LbB_2_Dokumente_checker-v2.2.2.7z"
     },
     {
       "datei": "LB_m346_4.0_LbB_3_Dokumente_latest.7z",
-      "quelle": "LB/LB_m346_4.0_LbB_3_Dokumente_checker-v2.2.1.7z"
+      "quelle": "LB/LB_m346_4.0_LbB_3_Dokumente_checker-v2.2.2.7z"
     },
     {
       "datei": "LB_m346_4.0_LbB_4_Dokumente_latest.7z",
-      "quelle": "LB/LB_m346_4.0_LbB_4_Dokumente_checker-v2.2.1.7z"
+      "quelle": "LB/LB_m346_4.0_LbB_4_Dokumente_checker-v2.2.2.7z"
     },
     {
       "datei": "LB_m346_4.0_LbB_EN_Dokumente_latest.7z",
-      "quelle": "LB/LB_m346_4.0_LbB_EN_Dokumente_checker-v2.2.1-en.7z"
+      "quelle": "LB/LB_m346_4.0_LbB_EN_Dokumente_checker-v2.2.2-en.7z"
     }
   ]
 }
