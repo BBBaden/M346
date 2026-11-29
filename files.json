@@ -16,7 +16,7 @@
     {
       "name": "Vorlagen",
       "files": [
-        "Vorlagen/M346_Bibliothek_V2.1.zip"
+        "Vorlagen/M346_Bibliothek_V2.2.zip"
       ]
     },
     {
@@ -46,9 +46,9 @@
     "url": "https://hub.docker.com/r/fabricethutbbbaden/m346-checker/tags"
   },
   "bibliothek": {
-    "version": "2.1",
-    "datei": "M346_Bibliothek_V2.1.zip",
-    "pfad": "Vorlagen/M346_Bibliothek_V2.1.zip"
+    "version": "2.2",
+    "datei": "M346_Bibliothek_V2.2.zip",
+    "pfad": "Vorlagen/M346_Bibliothek_V2.2.zip"
   },
-  "stand": "25.11.2026 20:42"
+  "stand": "29.11.2026 12:54"
 }
