@@ -36,7 +36,8 @@
         "LB/LB_m346_4.0_LbB_2_Dokumente_checker-v2.2.2.7z",
         "LB/LB_m346_4.0_LbB_3_Dokumente_checker-v2.2.2.7z",
         "LB/LB_m346_4.0_LbB_4_Dokumente_checker-v2.2.2.7z",
-        "LB/LB_m346_4.0_LbB_EN_Dokumente_checker-v2.2.2-en.7z"
+        "LB/LB_m346_4.0_LbB_EN_Dokumente_checker-v2.2.2-en.7z",
+        "LB/LB_m346_4.0_LbB_Alle_Dokumente_checker-v2.2.2.7z"
       ]
     }
   ],
@@ -50,7 +51,7 @@
     "datei": "M346_Bibliothek_V2.2.zip",
     "pfad": "Vorlagen/M346_Bibliothek_V2.2.zip"
   },
-  "stand": "07.12.2026 09:00",
+  "stand": "07.12.2026 10:30",
   "latest": [
     {
       "datei": "M346_Bibliothek_latest.zip",
@@ -75,6 +76,10 @@
     {
       "datei": "LB_m346_4.0_LbB_EN_Dokumente_latest.7z",
       "quelle": "LB/LB_m346_4.0_LbB_EN_Dokumente_checker-v2.2.2-en.7z"
+    },
+    {
+      "datei": "LB_m346_4.0_LbB_Alle_Dokumente_latest.7z",
+      "quelle": "LB/LB_m346_4.0_LbB_Alle_Dokumente_checker-v2.2.2.7z"
     }
   ]
 }
